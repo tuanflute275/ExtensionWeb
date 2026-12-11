@@ -1,0 +1,121 @@
+Bạn là một senior software architect + fullstack engineer (10+ years experience).
+Hãy thiết kế và implement một hệ thống:
+
+“Realtime Douyin video subtitle translation system: Chinese → Vietnamese, hiển thị subtitle overlay trực tiếp trên video trong Chrome Extension, xử lý bằng server self-hosted (Whisper + Ollama).”
+
+🧠 Mục tiêu hệ thống
+
+Xây dựng hệ thống gồm:
+
+1. Chrome Extension (Frontend)
+Inject vào trang Douyin
+Capture:
+subtitle (nếu có)
+hoặc audio stream
+Hiển thị subtitle tiếng Việt realtime overlay lên video
+UI đơn giản: bật/tắt subtitle, chọn ngôn ngữ
+Gửi dữ liệu về backend API
+2. Backend Server (Linux self-hosted)
+
+Xây bằng FastAPI (Python) hoặc NestJS (TypeScript)
+
+Chức năng:
+
+API:
+POST /api/transcribe
+input: audio chunk hoặc text Chinese
+output: transcript Chinese
+POST /api/translate
+input: Chinese text
+output: Vietnamese text
+POST /api/realtime
+streaming websocket (optional)
+trả subtitle realtime
+3. AI Services (local)
+
+Chạy trên server Linux:
+
+(A) Speech-to-Text
+faster-whisper (preferred)
+hoặc whisper.cpp nếu CPU yếu
+(B) Translation / LLM
+Ollama (local LLM)
+model: llama3 / qwen2.5 / gemma
+
+Prompt translation:
+
+Chinese → Vietnamese
+natural, conversational style
+không literal machine translation
+4. Architecture flow
+
+Thiết kế luồng:
+
+Douyin Video
+→ Chrome Extension
+→ send audio/text chunks
+→ Backend API
+→ Whisper transcribe (nếu audio)
+→ Ollama translate
+→ return Vietnamese subtitle
+→ Extension overlay UI render realtime
+
+🔐 Security requirements
+API phải có API KEY authentication
+Rate limiting per client
+CORS restricted only to extension
+Không expose Ollama public internet
+Server chỉ allow internal calls
+⚡ Performance requirements
+latency < 1.5s per subtitle chunk
+batching audio chunks (0.5–2s window)
+caching repeated translation
+async processing (non-blocking)
+🧩 Tech stack yêu cầu
+
+Backend:
+
+Python FastAPI (preferred)
+Redis (queue/cache)
+WebSocket support
+
+AI:
+
+faster-whisper
+Ollama local server
+
+Frontend:
+
+Chrome Extension (Manifest V3)
+React + TypeScript (optional)
+Content Script overlay system
+
+Infra:
+
+Linux Ubuntu server
+Dockerized deployment preferred
+📦 Output yêu cầu
+
+Hãy generate:
+
+1. Full architecture diagram (text-based)
+2. Folder structure full project
+3. Backend code (FastAPI complete)
+4. Chrome extension code (manifest + content script + UI)
+5. Ollama integration module
+6. Whisper processing pipeline
+7. WebSocket realtime implementation
+8. API key auth system
+9. Example request/response
+10. Deployment guide (Docker optional)
+💡 Bonus (nếu có thể)
+fallback mode: nếu Whisper fail → skip audio → chỉ translate text
+batching optimization
+subtitle smoothing (remove jitter)
+multi-language support future-ready
+🎯 Important
+Code phải production-grade, không demo code
+Clean architecture
+Có comment rõ ràng
+Có thể chạy thật trên Linux server
+Không dùng cloud API (everything local except optional translate fallback)

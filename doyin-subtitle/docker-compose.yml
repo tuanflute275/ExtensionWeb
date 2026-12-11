@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: douyin-translator-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - API_KEY=your-secret-api-key
+      - OLLAMA_URL=http://host.docker.internal:11434/api/generate
+      - OLLAMA_MODEL=qwen2.5:0.5b
+      - WHISPER_MODEL=tiny
+      - WHISPER_DEVICE=cpu
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./backend/app:/app/app
+      - ~/.cache/huggingface:/root/.cache/huggingface # Cache downloaded models
+    restart: always
+
+# Note: We assume Ollama is running natively on the host Linux server with GPU access, 
+# not inside this docker-compose to easily utilize GPU resources without nvidia-docker setup.
+# If you want Ollama inside docker, you can add it here.

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Trợ lý combo Người Que",
+  "version": "2.0.0",
+  "description": "Trợ lý chạy combo bàn phím cho daichiennguoique.xyz (Người Que Đại Chiến). Chỉ hỗ trợ thao tác.",
+  "default_locale": "vi",
+  "permissions": ["storage", "activeTab", "scripting", "tabs"],
+  "host_permissions": ["https://daichiennguoique.xyz/*", "https://*.daichiennguoique.xyz/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Trợ lý combo Người Que", "default_popup": "popup.html" },
+  "commands": {
+    "stop-all": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Dừng khẩn cấp mọi combo"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://daichiennguoique.xyz/*", "https://*.daichiennguoique.xyz/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
+}

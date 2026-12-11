@@ -1,0 +1,18 @@
+@import '../styles/devlens-theme.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Injected into the Shadow Root's <style> tag by content/index.tsx (see mountShadowRoot). */
+#devlens-root {
+  all: initial;
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+}

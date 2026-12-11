@@ -1,0 +1,47 @@
+/*
+ * Shared design tokens for every DevLens surface (content-script shadow root, popup,
+ * options page). Each entry stylesheet does:
+ *   @import '../styles/devlens-theme.css';
+ *   @tailwind base; @tailwind components; @tailwind utilities;
+ * and wraps its rendered tree in <div id="devlens-root"> — tailwind.config.ts sets
+ * `important: '#devlens-root'`, which means every utility class is generated scoped
+ * under that selector, so the wrapper element is required, not cosmetic.
+ */
+#devlens-root {
+  --devlens-bg: 255 255 255;
+  --devlens-surface: 246 247 249;
+  --devlens-border: 226 229 233;
+  --devlens-text: 23 23 23;
+  --devlens-muted: 110 117 125;
+  --devlens-accent: 37 99 235;
+  --devlens-danger: 220 38 38;
+  --devlens-warn: 217 119 6;
+  --devlens-success: 22 163 74;
+
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  color-scheme: light;
+}
+
+#devlens-root[data-devlens-theme='dark'] {
+  --devlens-bg: 24 25 27;
+  --devlens-surface: 32 33 36;
+  --devlens-border: 55 57 62;
+  --devlens-text: 230 231 233;
+  --devlens-muted: 148 152 159;
+  --devlens-accent: 96 165 250;
+  --devlens-danger: 248 113 113;
+  --devlens-warn: 251 191 36;
+  --devlens-success: 74 222 128;
+  color-scheme: dark;
+}
+
+#devlens-root * {
+  box-sizing: border-box;
+}
